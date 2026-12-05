@@ -75,7 +75,7 @@ Browser (React + Vite + Tailwind)
 
 - **Frontend:** React 19, TypeScript (strict mode), Vite, Tailwind CSS v4, Lucide Icons, Onest Variable & JetBrains Mono fonts
 - **Backend / Serverless API:** Node.js 24 native HTTP server (`server/`) & Vercel Web-Standard Serverless Functions (`api/`)
-- **AI Provider:** Google Gemini API (`gemini-2.5-flash` via REST `generateContent` with structured JSON output)
+- **AI Provider:** Google Gemini API (`gemini-3.5-flash-lite` via REST `generateContent` with structured JSON output)
 - **Testing:** Vitest (unit, sanitization, schema normalization, HTTP server, and Vercel handler integration tests)
 
 ---
@@ -99,7 +99,7 @@ Edit `.env` and set your server-side key:
 
 ```env
 GEMINI_API_KEY=your_google_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 PORT=8787
 ```
 
@@ -129,7 +129,7 @@ npm run build
 1. Import the GitHub repository into Vercel (or run `vercel --prod` via Vercel CLI).
 2. Add the environment variable in Vercel Project Settings → Environment Variables:
    - **`GEMINI_API_KEY`** *(Required for live Gemini AI analysis and assistant)* — your Google Gemini API key.
-   - **`GEMINI_MODEL`** *(Optional)* — defaults to `gemini-2.5-flash`.
+   - **`GEMINI_MODEL`** *(Optional)* — defaults to `gemini-3.5-flash-lite`.
 3. Never prefix `GEMINI_API_KEY` with `VITE_`. Keep it server-only.
 
 ---

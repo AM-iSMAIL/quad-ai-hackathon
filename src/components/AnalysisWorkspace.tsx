@@ -103,18 +103,18 @@ export function AnalysisWorkspace({
   };
 
   return (
-    <section id="workspace" className="py-4 sm:py-9">
+    <section id="workspace" className="py-4 sm:py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Input Console & Samples */}
           <div className="flex flex-col gap-5 lg:col-span-6">
             <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-base font-bold tracking-tight text-[#0B1528] sm:text-lg">
-                  Scam Analysis Workspace
+                <h2 className="text-base font-semibold text-[#0B1528] sm:text-lg">
+                  Scam analysis workspace
                 </h2>
                 <span
-                  className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold sm:px-2.5 sm:py-1 ${
+                  className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium ${
                     engineStatus === 'gemini'
                       ? 'bg-blue-50 text-blue-800'
                       : engineStatus === 'unconfigured'
@@ -122,26 +122,26 @@ export function AnalysisWorkspace({
                         : 'bg-slate-100 text-slate-700'
                   }`}
                 >
-                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
                   {engineStatus === 'gemini'
-                    ? 'Gemini AI Engine'
+                    ? 'Gemini connected'
                     : engineStatus === 'unconfigured'
                       ? 'Fallback · Set GEMINI_API_KEY'
                       : engineStatus === 'checking'
-                        ? 'Connecting AI Engine'
-                        : 'Local Fallback Engine'}
+                        ? 'Checking connection'
+                        : 'Local fallback'}
                 </span>
               </div>
 
               {/* Input-Type Selector */}
-              <div className="mt-3 sm:mt-4">
-                <label className="mb-1.5 block text-xs font-semibold tracking-wide text-slate-500 uppercase sm:mb-2">
-                  1. Where did this contact arrive?
+              <div className="mt-4">
+                <label className="mb-2 block text-xs font-medium text-slate-600">
+                  1. Where did this contact arrive
                 </label>
                 <div
                   role="tablist"
                   aria-label="Suspicious input channel"
-                  className="grid grid-cols-3 gap-1.5 rounded-xl border border-slate-200 bg-slate-100/80 p-1.5 sm:grid-cols-5"
+                  className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-100/80 p-1 sm:grid-cols-5"
                 >
                   {CHANNELS.map((item) => {
                     const Icon = CHANNEL_ICONS[item];
@@ -154,16 +154,17 @@ export function AnalysisWorkspace({
                         aria-selected={isActive}
                         aria-label={CHANNEL_META[item].label}
                         onClick={() => onChannelChange(item)}
-                        className={`flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer ${
+                        className={`flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer ${
                           isActive
                             ? 'bg-[#0B1528] text-white shadow-xs'
-                            : 'text-slate-600 hover:bg-white/80 hover:text-[#0B1528]'
+                            : 'text-slate-600 hover:bg-white hover:text-[#0B1528]'
                         }`}
                       >
                         <Icon
                           className={`h-3.5 w-3.5 shrink-0 ${
                             isActive ? 'text-blue-400' : 'text-slate-500'
                           }`}
+                          strokeWidth={1.6}
                           aria-hidden="true"
                         />
                         <span>{CHANNEL_META[item].shortLabel}</span>
@@ -174,16 +175,16 @@ export function AnalysisWorkspace({
               </div>
 
               {/* Channel Helper Note */}
-              <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:mt-3">
+              <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
                 {activeMeta.helperTip}
               </p>
 
               {/* Prominent Text Input */}
-              <div className="mt-3 sm:mt-4">
+              <div className="mt-4">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <label
                     htmlFor="scam-input"
-                    className="text-xs font-semibold tracking-wide text-slate-500 uppercase"
+                    className="text-xs font-medium text-slate-600"
                   >
                     2. Paste suspicious {activeMeta.label.toLowerCase()}
                   </label>
@@ -191,18 +192,18 @@ export function AnalysisWorkspace({
                     <button
                       type="button"
                       onClick={() => void handlePasteClipboard()}
-                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:bg-slate-100 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 cursor-pointer"
                     >
-                      <ClipboardPaste className="h-3 w-3 text-blue-700" aria-hidden="true" />
+                      <ClipboardPaste className="h-3.5 w-3.5 text-slate-500" strokeWidth={1.6} aria-hidden="true" />
                       Paste
                     </button>
                     {inputText.length > 0 && (
                       <button
                         type="button"
                         onClick={onClear}
-                        className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
                       >
-                        <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                        <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
                         Clear
                       </button>
                     )}
@@ -216,20 +217,32 @@ export function AnalysisWorkspace({
                   onChange={(e) => onInputChange(e.target.value)}
                   onKeyDown={handleKeyDown}
                   maxLength={MAX_CHARS}
-                  rows={4}
+                  rows={3}
                   placeholder={activeMeta.placeholder}
                   aria-invalid={Boolean(validationError)}
                   aria-describedby={validationError ? 'input-error' : 'input-hint'}
-                  className={`min-h-[104px] sm:min-h-[164px] w-full resize-y rounded-xl border bg-white px-3.5 py-2.5 sm:px-4 sm:py-3 text-[15px] leading-relaxed text-[#0B1528] placeholder:text-slate-400 transition-colors duration-150 focus:outline-none ${
+                  className={`min-h-[96px] sm:min-h-[160px] w-full resize-y rounded-xl border bg-white px-4 py-2.5 sm:py-3 text-sm leading-relaxed text-[#0B1528] placeholder:text-slate-400 transition-colors duration-150 focus:outline-none ${
                     validationError
-                      ? 'border-red-400 focus:border-red-600 focus:ring-3 focus:ring-red-100'
-                      : 'border-slate-300 focus:border-blue-600 focus:ring-3 focus:ring-blue-600/15'
+                      ? 'border-red-400 focus:border-red-600 focus:ring-2 focus:ring-red-100'
+                      : 'border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15'
                   }`}
                 />
 
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                  <span id="input-hint">
-                    {pasteFeedback ?? 'Tip: Press Ctrl + Enter to analyze immediately.'}
+                  <span id="input-hint" className="inline-flex items-center gap-1.5">
+                    {pasteFeedback ?? (
+                      <>
+                        <span>Press</span>
+                        <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] text-slate-700">
+                          Ctrl
+                        </kbd>
+                        <span>+</span>
+                        <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] text-slate-700">
+                          Enter
+                        </kbd>
+                        <span>to analyze</span>
+                      </>
+                    )}
                   </span>
                   <span className="tabular-nums">
                     {inputText.length}/{MAX_CHARS}
@@ -254,34 +267,34 @@ export function AnalysisWorkspace({
                   type="button"
                   onClick={onAnalyze}
                   disabled={isAnalyzing}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-3.5 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-blue-800 active:translate-y-[0.5px] disabled:opacity-70 disabled:cursor-wait cursor-pointer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-3 text-sm font-medium text-white shadow-xs transition-colors duration-150 hover:bg-blue-800 active:scale-[0.99] disabled:opacity-70 disabled:cursor-wait cursor-pointer"
                 >
                   <span>
-                    {isAnalyzing ? 'Inspecting manipulation cues…' : 'Analyze for Scam Hooks'}
+                    {isAnalyzing ? 'Inspecting manipulation cues…' : 'Analyze for scam hooks'}
                   </span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                 </button>
-                <p className="mt-2.5 flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-500">
-                  <Lock className="mt-0.5 h-3 w-3 text-blue-700 shrink-0" aria-hidden="true" />
+                <p className="mt-2.5 flex items-start gap-2 text-xs leading-relaxed text-slate-500">
+                  <Lock className="mt-0.5 h-3.5 w-3.5 text-slate-400 shrink-0" strokeWidth={1.6} aria-hidden="true" />
                   <span>
-                    Privacy guarantee: Pasted messages are evaluated only for your active session and are never saved, logged, or exposed.
+                    Pasted messages are evaluated only for your active session and are never stored, logged, or exposed.
                   </span>
                 </p>
               </div>
             </div>
 
             {/* Sample Scam Messages */}
-            <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-5">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-bold text-[#0B1528]">
-                    Demonstration Library
+                  <h3 className="text-sm font-semibold text-[#0B1528]">
+                    Demonstration library
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Test real scam hooks or harmless legitimate alerts
+                    Test common scam hooks or harmless personal and bank messages
                   </p>
                 </div>
-                <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-[11px] font-semibold">
+                <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs font-medium">
                   {(
                     [
                       ['all', `All (${SAMPLE_SCENARIOS.length})`],
@@ -314,28 +327,28 @@ export function AnalysisWorkspace({
                       key={sample.id}
                       type="button"
                       onClick={() => onSelectSample(sample)}
-                      className={`group flex flex-col items-start rounded-xl border p-3 text-left transition-all duration-150 cursor-pointer ${
+                      className={`group flex flex-col items-start rounded-xl border p-3 text-left transition-colors duration-150 cursor-pointer ${
                         isCurrent
-                          ? 'border-blue-600 bg-blue-50/70 ring-1 ring-blue-600/25'
+                          ? 'border-blue-600 bg-blue-50/70'
                           : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/30'
                       }`}
                     >
                       <div className="flex w-full items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-blue-800">
-                          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600">
+                          <Icon className="h-3.5 w-3.5 text-slate-500" strokeWidth={1.6} aria-hidden="true" />
                           {CHANNEL_META[sample.channel].shortLabel}
                         </span>
                         <span
-                          className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                          className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
                             sample.isSafeControl
-                              ? 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                               : 'bg-slate-100 text-slate-700'
                           }`}
                         >
                           {sample.categoryTag}
                         </span>
                       </div>
-                      <span className="mt-1.5 text-[13px] font-semibold text-[#0B1528] group-hover:text-blue-800">
+                      <span className="mt-1.5 text-sm font-medium text-[#0B1528] group-hover:text-blue-800">
                         {sample.title}
                       </span>
                       <span className="mt-0.5 line-clamp-2 text-xs leading-snug text-slate-600">
@@ -350,9 +363,9 @@ export function AnalysisWorkspace({
             {/* Session History */}
             {history.length > 0 && (
               <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                <div className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-                  <History className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
-                  Recent Session Checks
+                <div className="mb-2.5 flex items-center gap-1.5 text-xs font-medium text-slate-600">
+                  <History className="h-3.5 w-3.5 text-slate-500" strokeWidth={1.6} aria-hidden="true" />
+                  Recent session checks
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {history.map((item) => {
@@ -369,7 +382,7 @@ export function AnalysisWorkspace({
                         }`}
                       >
                         <span>{CHANNEL_META[item.channel].shortLabel}</span>
-                        <span className="tabular-nums font-bold">{item.riskScore}/100</span>
+                        <span className="tabular-nums font-semibold">{item.riskScore}/100</span>
                         <span className="opacity-75 tabular-nums">{item.analyzedAt}</span>
                       </button>
                     );

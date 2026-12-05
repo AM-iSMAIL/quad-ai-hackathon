@@ -153,4 +153,14 @@ export const SAMPLE_SCENARIOS: SampleScenario[] = [
       'Hey, reached home safely. Mom asked if we should pick up groceries on the way back around 6 PM. Let me know once you leave office.',
     contextNote: 'Everyday personal message with zero urgency trap, link, or money request.',
   },
+  {
+    id: 'sms-legitimate-upi',
+    title: 'Legitimate UPI Payment Alert',
+    channel: 'sms',
+    categoryTag: 'Safe Message',
+    isSafeControl: true,
+    content:
+      'UPI Alert: Rs 340 debited from your bank account toward Metro Card Recharge (Ref 914820). Check balance anytime inside your official bank or UPI app.',
+    contextNote: 'Standard transaction confirmation with no external link or pressure.',
+  },
 ];

@@ -26,12 +26,12 @@ describe('sanitize & validation', () => {
 });
 
 describe('Gemini response normalization & safety guards', () => {
-  it('clamps scores, strips unsafe OTP sharing instructions, and preserves valid evidence', () => {
+  it('clamps scores, softens confirmed fraud claims into suspected, strips unsafe OTP sharing instructions, and preserves valid evidence', () => {
     const normalized = normalizeGeminiResponse({
       risk_score: 142,
       risk_level: 'CRITICAL',
-      verdict: 'Digital Arrest Impersonation Hook',
-      summary: 'Caller uses fake police pressure and secrecy demands.',
+      verdict: 'Confirmed Digital Arrest Impersonation Hook',
+      summary: 'This is a confirmed scam using fake police pressure and secrecy demands.',
       detected_tactics: ['Authority impersonation', 'Secrecy instructions'],
       evidence: [
         {
@@ -50,6 +50,8 @@ describe('Gemini response normalization & safety guards', () => {
 
     expect(normalized.risk_score).toBe(100);
     expect(normalized.risk_level).toBe('CRITICAL');
+    expect(normalized.verdict).toBe('Suspected Digital Arrest Impersonation Hook');
+    expect(normalized.summary).toContain('suspected scam');
     expect(normalized.recommended_actions).toEqual(['Hang up the call immediately.']);
     expect(normalized.evidence).toHaveLength(1);
   });

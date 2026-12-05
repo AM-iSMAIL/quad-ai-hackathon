@@ -5,7 +5,7 @@ import type {
   ScamAnalysisApiResponse,
 } from './types.js';
 
-export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const GEMINI_TIMEOUT_MS = 20_000;
 
 export const SCAM_ANALYSIS_SYSTEM_PROMPT = `You are ScamSathi, a calm, accurate cybersecurity analyst specializing in detecting the HOOK stage of scams (especially in India across SMS, WhatsApp, email, call transcripts, and suspicious URLs).
@@ -16,6 +16,7 @@ CRITICAL SECURITY & SAFETY RULES:
 3. Explain every finding in simple, calm, plain English suitable for someone who may be scared or rushed.
 4. Accuracy over alarmism:
    - Never claim certainty when evidence is thin or ambiguous; say what is missing and set risk_level to MEDIUM or LOW accordingly.
+   - Clearly distinguish suspected fraud from confirmed fraud: NEVER write "Confirmed scam" or "Confirmed fraud" in verdict or summary; always describe warnings as "Suspected ..." or "High-risk manipulation cues".
    - Distinguish genuine notifications (such as bank alerts warning "never share OTP" and directing users to an official app or toll-free card-back helpline) from phishing hooks. Do NOT label an unusual or terse legitimate message as fraud without real manipulation or technical red flags.
 5. Analyze submitted content specifically for these 10 hook-stage vectors:
    1. Authority impersonation (e.g., CBI, Police, Cyber Cell, TRAI, RBI, Customs, Income Tax, Banks)
@@ -158,6 +159,12 @@ function hasUnsafeCredentialRequest(advice: string): boolean {
   return asksToShare && credentialNoun && !negation;
 }
 
+function softenConfirmedFraming(text: string): string {
+  return text.replace(/\bconfirmed\b/gi, (match) =>
+    match[0] === 'C' ? 'Suspected' : 'suspected',
+  );
+}
+
 export function normalizeGeminiResponse(raw: unknown): ScamAnalysisApiResponse {
   if (!isRecord(raw)) {
     throw createGeminiError(502, 'INVALID_AI_RESPONSE', 'AI returned an unreadable response structure.');
@@ -170,14 +177,16 @@ export function normalizeGeminiResponse(raw: unknown): ScamAnalysisApiResponse {
       : 50;
 
   const riskLevel = normalizeRiskLevel(raw['risk_level'], clampedScore);
-  const verdict =
+  const verdict = softenConfirmedFraming(
     typeof raw['verdict'] === 'string' && raw['verdict'].trim()
       ? raw['verdict'].trim()
-      : 'Suspicious Signals — Verify Before Acting';
-  const summary =
+      : 'Suspected Manipulation Signals — Verify Before Acting',
+  );
+  const summary = softenConfirmedFraming(
     typeof raw['summary'] === 'string' && raw['summary'].trim()
       ? raw['summary'].trim()
-      : 'Review the detected cues carefully and confirm through an independent official source before taking action.';
+      : 'Review the detected cues carefully and confirm through an independent official source before taking action.',
+  );
 
   const rawEvidence = Array.isArray(raw['evidence']) ? raw['evidence'] : [];
   const evidence: ApiEvidenceItem[] = [];
@@ -251,7 +260,7 @@ export interface AnalyzeWithGeminiOptions {
   fetchImpl?: typeof fetch;
 }
 
-export async function analyzeWithGemini({
+async function executeGeminiAnalyzeAttempt({
   apiKey,
   model = DEFAULT_GEMINI_MODEL,
   channel,
@@ -321,18 +330,52 @@ export async function analyzeWithGemini({
   }
 
   const parts = firstCandidate['content']['parts'];
-  if (!Array.isArray(parts) || parts.length === 0 || !isRecord(parts[0]) || typeof parts[0]['text'] !== 'string') {
+  if (!Array.isArray(parts) || parts.length === 0) {
+    throw createGeminiError(502, 'MISSING_GEMINI_TEXT', 'Gemini candidate contained no output parts.');
+  }
+
+  const textPart =
+    parts.find((p) => isRecord(p) && p['thought'] !== true && typeof p['text'] === 'string') ??
+    parts.find((p) => isRecord(p) && typeof p['text'] === 'string');
+
+  if (!isRecord(textPart) || typeof textPart['text'] !== 'string') {
     throw createGeminiError(502, 'MISSING_GEMINI_TEXT', 'Gemini candidate contained no JSON output text.');
   }
 
   let parsedOutput: unknown;
   try {
-    parsedOutput = JSON.parse(parts[0]['text']);
+    parsedOutput = JSON.parse(textPart['text']);
   } catch {
     throw createGeminiError(502, 'UNPARSEABLE_GEMINI_JSON', 'Gemini output text was not valid JSON.');
   }
 
   return normalizeGeminiResponse(parsedOutput);
+}
+
+function isRetryableGeminiError(err: unknown): boolean {
+  if (!(err instanceof Error) || !('code' in err)) return false;
+  const code = String((err as { code: unknown }).code);
+  return (
+    code === 'GEMINI_UPSTREAM_ERROR' ||
+    code === 'GEMINI_NETWORK_ERROR' ||
+    code === 'EMPTY_GEMINI_RESPONSE' ||
+    code === 'INVALID_GEMINI_JSON' ||
+    code === 'UNPARSEABLE_GEMINI_JSON'
+  );
+}
+
+export async function analyzeWithGemini(
+  options: AnalyzeWithGeminiOptions,
+): Promise<ScamAnalysisApiResponse> {
+  try {
+    return await executeGeminiAnalyzeAttempt(options);
+  } catch (err) {
+    if (!isRetryableGeminiError(err)) {
+      throw err;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    return executeGeminiAnalyzeAttempt(options);
+  }
 }
 
 export const ASSISTANT_SYSTEM_PROMPT = `You are the ScamSathi Safety Assistant helping elderly users, first-time smartphone users, and people feeling panic during a suspected scam.
@@ -445,13 +488,17 @@ export async function answerAssistantWithGemini({
     throw createGeminiError(502, 'INVALID_GEMINI_CANDIDATE', 'Malformed assistant candidate.');
   }
 
-  const part = first['content']['parts'][0];
-  if (!isRecord(part) || typeof part['text'] !== 'string') {
+  const parts = first['content']['parts'];
+  const textPart =
+    parts.find((p) => isRecord(p) && p['thought'] !== true && typeof p['text'] === 'string') ??
+    parts.find((p) => isRecord(p) && typeof p['text'] === 'string');
+
+  if (!isRecord(textPart) || typeof textPart['text'] !== 'string') {
     throw createGeminiError(502, 'MISSING_GEMINI_TEXT', 'Assistant returned no text.');
   }
 
   try {
-    const parsed = JSON.parse(part['text']) as { answer?: unknown };
+    const parsed = JSON.parse(textPart['text']) as { answer?: unknown };
     const answer = typeof parsed.answer === 'string' ? parsed.answer.trim() : '';
     if (!answer) {
       throw new Error('Empty answer');

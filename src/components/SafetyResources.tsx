@@ -107,7 +107,7 @@ export function SafetyResources() {
           {/* Interactive Pressure Check */}
           <div className="lg:col-span-5">
             <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6">
-              <h3 className="text-base font-bold text-[#0B1528]">
+              <h3 className="text-base font-semibold text-[#0B1528]">
                 On a stressful call right now? Quick 15-second check
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
@@ -130,7 +130,7 @@ export function SafetyResources() {
                         }`}
                       >
                         <span
-                          className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border ${
+                          className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                             isChecked
                               ? 'border-red-600 bg-red-600 text-white'
                               : 'border-slate-300 bg-white text-transparent'
@@ -214,7 +214,7 @@ export function SafetyResources() {
                           <strong className="font-semibold text-[#0B1528]">How the hook works: </strong>
                           {playbook.tacticSummary}
                         </p>
-                        <div className="rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs italic text-slate-700">
+                        <div className="rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-medium text-[#0B1528]">
                           {playbook.commonOpeningLine}
                         </div>
                         <p className="text-xs leading-relaxed text-blue-950 bg-blue-50/70 border border-blue-200 rounded-lg px-3.5 py-2.5">

@@ -16,7 +16,6 @@ import {
   ShieldAlert,
   ShieldCheck,
   Smartphone,
-  Sparkles,
 } from 'lucide-react';
 import type { AnalysisResult, RiskLevel } from '../types/scam';
 import { CHANNEL_META } from '../data/samples';
@@ -117,9 +116,9 @@ export function ResultsPanel({
           </div>
         </div>
         <div className="space-y-3">
-          <div className="h-4 w-44 animate-pulse rounded bg-slate-200" />
-          <div className="h-24 w-full animate-pulse rounded-xl bg-slate-100" />
-          <div className="h-20 w-full animate-pulse rounded-xl bg-slate-100" />
+          <div className="h-4 w-44 rounded bg-slate-200" />
+          <div className="h-24 w-full rounded-xl bg-slate-100" />
+          <div className="h-20 w-full rounded-xl bg-slate-100" />
         </div>
       </div>
     );
@@ -131,11 +130,11 @@ export function ResultsPanel({
         <div>
           <div className="rounded-xl bg-[#0B1528] p-4 sm:p-5 text-white">
             <div className="flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-blue-300 uppercase">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                Analysis Results Ready
+              <span className="inline-flex items-center gap-2 text-xs font-medium text-blue-300">
+                <ShieldCheck className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+                Analysis results ready
               </span>
-              <span className="rounded-md border border-white/15 bg-white/5 px-2 py-0.5 text-[11px] font-medium text-slate-300">
+              <span className="rounded-md border border-white/15 bg-white/5 px-2 py-0.5 text-xs font-normal text-slate-300">
                 Waiting for input
               </span>
             </div>
@@ -147,13 +146,13 @@ export function ResultsPanel({
             </p>
           </div>
 
-          <div className="mt-3.5 space-y-2">
-            <h3 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+          <div className="mt-4 space-y-2">
+            <h3 className="text-xs font-medium text-slate-500">
               What ScamSathi inspects at the Hook stage
             </h3>
             <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/50">
               <div className="px-3.5 py-2.5">
-                <p className="text-[13px] font-semibold text-[#0B1528]">
+                <p className="text-sm font-medium text-[#0B1528]">
                   1. Psychological pressure &amp; urgency timers
                 </p>
                 <p className="mt-0.5 text-xs leading-snug text-slate-600">
@@ -161,7 +160,7 @@ export function ResultsPanel({
                 </p>
               </div>
               <div className="px-3.5 py-2.5">
-                <p className="text-[13px] font-semibold text-[#0B1528]">
+                <p className="text-sm font-medium text-[#0B1528]">
                   2. Fake authority &amp; isolation commands
                 </p>
                 <p className="mt-0.5 text-xs leading-snug text-slate-600">
@@ -169,7 +168,7 @@ export function ResultsPanel({
                 </p>
               </div>
               <div className="px-3.5 py-2.5">
-                <p className="text-[13px] font-semibold text-[#0B1528]">
+                <p className="text-sm font-medium text-[#0B1528]">
                   3. Lookalike links &amp; credential traps
                 </p>
                 <p className="mt-0.5 text-xs leading-snug text-slate-600">
@@ -253,35 +252,35 @@ export function ResultsPanel({
     <div
       key={result.id}
       aria-live="polite"
-      className="animate-panel-reveal flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs"
+      className="animate-panel-reveal flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs"
     >
       {/* Verdict Banner */}
       <div className="rounded-xl bg-[#0B1528] p-4 sm:p-5 text-white">
         <div className="flex flex-wrap items-start justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-bold tracking-wide ${riskStyle.pill}`}
+              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold ${riskStyle.pill}`}
             >
-              <VerdictIcon className="h-3.5 w-3.5" aria-hidden="true" />
-              {result.riskLevel.toUpperCase()} RISK
+              <VerdictIcon className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+              {result.riskLevel.charAt(0).toUpperCase() + result.riskLevel.slice(1)} risk
             </span>
-            <span className="rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-slate-200">
-              {result.riskLevel === 'low' ? 'Likely Safe / Low Risk' : 'Suspected Scam Hook'}
+            <span className="rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs font-normal text-slate-200">
+              {result.riskLevel === 'low' ? 'Likely safe / Low risk' : 'Suspected scam hook'}
             </span>
           </div>
           <div className="text-right">
-            <span className="text-[11px] font-medium text-slate-300 block">
-              Risk Score
+            <span className="text-xs font-normal text-slate-300 block">
+              Risk score
             </span>
-            <span className={`text-xl sm:text-2xl font-bold tabular-nums leading-tight ${riskStyle.scoreColor}`}>
+            <span className={`text-xl sm:text-2xl font-semibold tabular-nums leading-tight ${riskStyle.scoreColor}`}>
               {result.riskScore}
-              <span className="text-xs sm:text-sm font-medium text-slate-400">/100</span>
+              <span className="text-xs sm:text-sm font-normal text-slate-400">/100</span>
             </span>
           </div>
         </div>
 
         <div
-          className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-white/10"
+          className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/10"
           role="progressbar"
           aria-valuenow={result.riskScore}
           aria-valuemin={0}
@@ -289,27 +288,27 @@ export function ResultsPanel({
           aria-label="Hook scam risk score"
         >
           <div
-            className={`h-full rounded-full transition-all duration-500 ${riskStyle.bar}`}
+            className={`h-full rounded-full transition-[width] duration-300 ${riskStyle.bar}`}
             style={{ width: `${result.riskScore}%` }}
           />
         </div>
 
-        <h2 className="mt-3 text-base font-bold tracking-tight text-white sm:text-lg">
+        <h2 className="mt-3 text-base font-semibold text-white sm:text-lg">
           {result.verdictHeadline}
         </h2>
         <p className="mt-1 text-xs sm:text-sm leading-relaxed text-slate-200">
           {result.calmSummary}
         </p>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-white/10 pt-2.5 text-[11px] text-slate-300">
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-white/10 pt-2.5 text-xs text-slate-300">
           <span>
-            <strong className="font-semibold text-white">{result.scamArchetype}</strong>
+            <strong className="font-medium text-white">{result.scamArchetype}</strong>
           </span>
           <span className="text-slate-500">·</span>
           <span>{certaintyNote}</span>
           <span className="text-slate-500">·</span>
           <span className="font-medium text-blue-300">
-            {result.providerMode === 'gemini' ? 'Gemini AI' : 'Local Fallback'}
+            {result.providerMode === 'gemini' ? 'Gemini AI' : 'Local fallback'}
           </span>
         </div>
       </div>
@@ -319,55 +318,55 @@ export function ResultsPanel({
         <div
           role="region"
           aria-label="Immediate Emergency Instructions"
-          className="rounded-xl border-2 border-red-300 bg-red-50 p-4 text-red-950"
+          className="rounded-xl border border-red-300 bg-red-50 p-4 text-red-950"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <OctagonAlert className="h-5 w-5 text-red-700 shrink-0" aria-hidden="true" />
-              <h3 className="text-sm sm:text-base font-extrabold tracking-tight text-red-900">
+              <OctagonAlert className="h-5 w-5 text-red-700 shrink-0" strokeWidth={1.6} aria-hidden="true" />
+              <h3 className="text-sm sm:text-base font-semibold text-red-900">
                 STOP. DO NOT TRANSFER MONEY.
               </h3>
             </div>
-            <span className="rounded bg-red-700 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-              Immediate Safety Steps
+            <span className="rounded bg-red-700 px-2 py-0.5 text-xs font-medium text-white">
+              Immediate safety steps
             </span>
           </div>
 
-          <ul className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2 text-xs font-semibold text-red-950">
-            <li className="flex items-start gap-2 rounded-lg bg-white/80 px-2.5 py-2 border border-red-200">
-              <OctagonAlert className="mt-0.5 h-3.5 w-3.5 text-red-700 shrink-0" aria-hidden="true" />
+          <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 text-xs font-medium text-red-950">
+            <li className="flex items-start gap-2 rounded-lg bg-white/85 px-3 py-2 border border-red-200">
+              <OctagonAlert className="mt-0.5 h-4 w-4 text-red-700 shrink-0" strokeWidth={1.6} aria-hidden="true" />
               <span>STOP. DO NOT TRANSFER MONEY.</span>
             </li>
-            <li className="flex items-start gap-2 rounded-lg bg-white/80 px-2.5 py-2 border border-red-200">
-              <KeyRound className="mt-0.5 h-3.5 w-3.5 text-red-700 shrink-0" aria-hidden="true" />
+            <li className="flex items-start gap-2 rounded-lg bg-white/85 px-3 py-2 border border-red-200">
+              <KeyRound className="mt-0.5 h-4 w-4 text-red-700 shrink-0" strokeWidth={1.6} aria-hidden="true" />
               <span>Never share OTPs or passwords.</span>
             </li>
-            <li className="flex items-start gap-2 rounded-lg bg-white/80 px-2.5 py-2 border border-red-200">
-              <Smartphone className="mt-0.5 h-3.5 w-3.5 text-red-700 shrink-0" aria-hidden="true" />
+            <li className="flex items-start gap-2 rounded-lg bg-white/85 px-3 py-2 border border-red-200">
+              <Smartphone className="mt-0.5 h-4 w-4 text-red-700 shrink-0" strokeWidth={1.6} aria-hidden="true" />
               <span>Do not install unknown applications.</span>
             </li>
-            <li className="flex items-start gap-2 rounded-lg bg-white/80 px-2.5 py-2 border border-red-200">
-              <PhoneForwarded className="mt-0.5 h-3.5 w-3.5 text-red-700 shrink-0" aria-hidden="true" />
+            <li className="flex items-start gap-2 rounded-lg bg-white/85 px-3 py-2 border border-red-200">
+              <PhoneForwarded className="mt-0.5 h-4 w-4 text-red-700 shrink-0" strokeWidth={1.6} aria-hidden="true" />
               <span>Verify independently before responding.</span>
             </li>
           </ul>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-red-200 pt-2.5">
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-red-200 pt-3">
             <a
               href="tel:1930"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-red-700 px-3 py-1.5 text-xs font-bold text-white tabular-nums transition-colors hover:bg-red-800"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-red-700 px-3 py-1.5 text-xs font-semibold text-white tabular-nums transition-colors hover:bg-red-800"
             >
-              <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
+              <PhoneCall className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
               Call 1930 (Cyber Helpline)
             </a>
             <a
               href="https://cybercrime.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-red-300 bg-white px-3 py-1.5 text-xs font-bold text-red-900 transition-colors hover:bg-red-100"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-red-300 bg-white px-3 py-1.5 text-xs font-semibold text-red-900 transition-colors hover:bg-red-100"
             >
               <span>cybercrime.gov.in</span>
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              <ExternalLink className="h-3 w-3" strokeWidth={1.6} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -385,8 +384,8 @@ export function ResultsPanel({
       {/* Annotated Message Evidence */}
       <div>
         <div className="mb-2 flex items-center justify-between gap-2">
-          <h3 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
-            Highlighted Hook Cues
+          <h3 className="text-xs font-medium text-slate-600">
+            Highlighted manipulation cues
           </h3>
           {result.evidenceSpans.length > 0 && (
             <span className="text-xs text-slate-500 tabular-nums">
@@ -416,12 +415,12 @@ export function ResultsPanel({
 
       {/* Detected Tactics Breakdown */}
       <div>
-        <h3 className="mb-2.5 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-          Manipulation Signals Detected ({result.tactics.length})
+        <h3 className="mb-2.5 text-xs font-medium text-slate-600">
+          Manipulation signals detected ({result.tactics.length})
         </h3>
         {result.tactics.length === 0 ? (
           <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-emerald-950">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-700 shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-700 shrink-0" strokeWidth={1.6} aria-hidden="true" />
             <div>
               <p className="font-semibold">No strong hook manipulation tactics found</p>
               <p className="mt-0.5 text-xs leading-relaxed text-emerald-900/90">
@@ -441,7 +440,7 @@ export function ResultsPanel({
                     {tactic.title}
                   </span>
                   <span
-                    className={`rounded-md px-2 py-0.5 text-[11px] font-semibold uppercase ${
+                    className={`rounded-md px-2 py-0.5 text-xs font-medium ${
                       tactic.severity === 'high'
                         ? 'bg-red-100 text-red-800'
                         : tactic.severity === 'medium'
@@ -460,7 +459,7 @@ export function ResultsPanel({
                     {tactic.matches.slice(0, 4).map((m) => (
                       <span
                         key={m}
-                        className="rounded border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] text-slate-700"
+                        className="rounded border border-slate-200 bg-white px-2 py-0.5 font-mono text-xs text-slate-700"
                       >
                         {m}
                       </span>
@@ -476,8 +475,8 @@ export function ResultsPanel({
       {/* Red Flags */}
       {result.redFlags.length > 0 && (
         <div>
-          <h3 className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-            Key Red Flags ({result.redFlags.length})
+          <h3 className="mb-2 text-xs font-medium text-slate-600">
+            Key red flags ({result.redFlags.length})
           </h3>
           <ul className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50/50 p-3.5 text-xs leading-relaxed text-slate-700 list-disc pl-7">
             {result.redFlags.map((flag) => (
@@ -490,9 +489,9 @@ export function ResultsPanel({
       {/* URL Forensics */}
       {result.urlFindings.length > 0 && (
         <div>
-          <h3 className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-            <Link2 className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
-            Link &amp; Domain Forensics
+          <h3 className="mb-2.5 flex items-center gap-1.5 text-xs font-medium text-slate-600">
+            <Link2 className="h-3.5 w-3.5 text-slate-500" strokeWidth={1.6} aria-hidden="true" />
+            Link &amp; domain forensics
           </h3>
           <div className="space-y-2.5">
             {result.urlFindings.map((finding) => (
@@ -502,13 +501,13 @@ export function ResultsPanel({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <Globe className="h-4 w-4 text-slate-500 shrink-0" aria-hidden="true" />
+                    <Globe className="h-4 w-4 text-slate-500 shrink-0" strokeWidth={1.6} aria-hidden="true" />
                     <span className="font-mono text-xs font-medium text-[#0B1528] truncate">
                       {finding.hostname}
                     </span>
                   </div>
                   <span
-                    className={`rounded-md px-2 py-0.5 text-[11px] font-semibold uppercase ${
+                    className={`rounded-md px-2 py-0.5 text-xs font-medium ${
                       finding.riskLevel === 'high'
                         ? 'bg-red-100 text-red-800'
                         : finding.riskLevel === 'medium'
@@ -539,8 +538,8 @@ export function ResultsPanel({
       {/* Immediate Action Steps */}
       <div>
         <div className="mb-2.5 flex items-center justify-between gap-2">
-          <h3 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
-            What To Do Right Now
+          <h3 className="text-xs font-medium text-slate-600">
+            What to do right now
           </h3>
           <button
             type="button"
@@ -549,13 +548,13 @@ export function ResultsPanel({
           >
             {copiedSummary ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-                Copied Summary
+                <Check className="h-3.5 w-3.5 text-emerald-600" strokeWidth={1.6} aria-hidden="true" />
+                Copied summary
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
-                Copy Safe Report
+                <Copy className="h-3.5 w-3.5 text-slate-500" strokeWidth={1.6} aria-hidden="true" />
+                Copy safe report
               </>
             )}
           </button>
@@ -587,7 +586,7 @@ export function ResultsPanel({
                   </span>
                   <span>
                     <span
-                      className={`block text-sm font-semibold ${
+                      className={`block text-sm font-medium ${
                         checked ? 'line-through text-slate-500' : 'text-[#0B1528]'
                       }`}
                     >
@@ -606,10 +605,10 @@ export function ResultsPanel({
 
       {/* Independent Verification Steps */}
       <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50/70 p-4">
-        <HelpCircle className="mt-0.5 h-5 w-5 text-blue-700 shrink-0" aria-hidden="true" />
+        <HelpCircle className="mt-0.5 h-5 w-5 text-blue-700 shrink-0" strokeWidth={1.6} aria-hidden="true" />
         <div className="w-full">
-          <p className="text-xs font-semibold text-blue-950 uppercase tracking-wide">
-            Independent Verification Steps
+          <p className="text-xs font-semibold text-blue-950">
+            Independent verification steps
           </p>
           {result.verificationSteps.length > 0 ? (
             <ul className="mt-1.5 space-y-1.5 text-sm font-medium leading-relaxed text-[#0B1528] list-disc pl-4">

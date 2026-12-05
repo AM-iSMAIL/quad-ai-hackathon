@@ -21,4 +21,5 @@
 - [x] Build modular responsive UI sections (Navbar, Hero, Workspace, Results, How It Works, Safety Resources, Footer)
 - [x] Verify with `tsc`, `vitest`, production `vite build`, `impeccable detect`, and desktop/mobile `first-viewport` captures
 - [x] Implement server-side Google Gemini API endpoint (`server/`), input sanitization, structured JSON contract, and frontend integration
-- [x] Transform into intervention assistant: zero-scroll Emergency Action Panel (`STOP. DO NOT TRANSFER MONEY`, OTP/app/verify rules, `1930`/`cybercrime.gov.in`), interactive AI Safety Assistant (`/api/assistant` + local fallback), 10-scenario Demonstration Library (6 scam categories + 2 safe controls), and suspected-vs-confirmed clarity
+- [x] Transform into intervention assistant: zero-scroll Emergency Action Panel (`STOP. DO NOT TRANSFER MONEY`, OTP/app/verify rules, `1930`/`cybercrime.gov.in`), interactive AI Safety Assistant (`/api/assistant` + local fallback), 12-scenario Demonstration Library (6 scam categories + 4 safe controls), and suspected-vs-confirmed clarity
+- [x] Unslop visual polish, Vercel serverless deployment (`https://scamsathi-three.vercel.app` using `gemini-3.5-flash-lite`), README with live screenshots, and GitHub push (`AM-iSMAIL/quad-ai-hackathon`)
