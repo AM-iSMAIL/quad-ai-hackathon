@@ -8,43 +8,43 @@ interface AnnotatedMessageProps {
 
 const SPAN_STYLES: Record<
   TacticCategory,
-  { badge: string; mark: string; activeMark: string; categoryName: string }
+  { dot: string; mark: string; activeMark: string; categoryName: string }
 > = {
   urgency: {
-    badge: 'bg-amber-100 text-amber-900 border-amber-300',
-    mark: 'bg-amber-100/90 text-amber-950 border-b-2 border-amber-500 hover:bg-amber-200/80',
-    activeMark: 'bg-amber-200 text-amber-950 border-b-2 border-amber-700 ring-2 ring-amber-400/50',
+    dot: 'bg-amber-600',
+    mark: 'bg-amber-100/75 text-[#0B1528] underline decoration-amber-600 decoration-2 underline-offset-4 hover:bg-amber-100',
+    activeMark: 'bg-amber-200/85 text-[#0B1528] underline decoration-amber-800 decoration-2 underline-offset-4',
     categoryName: 'Urgency',
   },
   authority: {
-    badge: 'bg-rose-100 text-rose-900 border-rose-300',
-    mark: 'bg-rose-100/90 text-rose-950 border-b-2 border-rose-500 hover:bg-rose-200/80',
-    activeMark: 'bg-rose-200 text-rose-950 border-b-2 border-rose-700 ring-2 ring-rose-400/50',
-    categoryName: 'Authority Fear',
+    dot: 'bg-rose-600',
+    mark: 'bg-rose-100/75 text-[#0B1528] underline decoration-rose-600 decoration-2 underline-offset-4 hover:bg-rose-100',
+    activeMark: 'bg-rose-200/85 text-[#0B1528] underline decoration-rose-800 decoration-2 underline-offset-4',
+    categoryName: 'Authority pressure',
   },
   isolation: {
-    badge: 'bg-red-100 text-red-900 border-red-300',
-    mark: 'bg-red-100/90 text-red-950 border-b-2 border-red-600 hover:bg-red-200/80',
-    activeMark: 'bg-red-200 text-red-950 border-b-2 border-red-800 ring-2 ring-red-400/50',
+    dot: 'bg-red-700',
+    mark: 'bg-red-100/75 text-[#0B1528] underline decoration-red-700 decoration-2 underline-offset-4 hover:bg-red-100',
+    activeMark: 'bg-red-200/85 text-[#0B1528] underline decoration-red-900 decoration-2 underline-offset-4',
     categoryName: 'Isolation',
   },
   financial_bait: {
-    badge: 'bg-blue-100 text-blue-900 border-blue-300',
-    mark: 'bg-blue-100/90 text-blue-950 border-b-2 border-blue-500 hover:bg-blue-200/80',
-    activeMark: 'bg-blue-200 text-blue-950 border-b-2 border-blue-700 ring-2 ring-blue-400/50',
-    categoryName: 'Financial Bait',
+    dot: 'bg-blue-700',
+    mark: 'bg-blue-100/75 text-[#0B1528] underline decoration-blue-700 decoration-2 underline-offset-4 hover:bg-blue-100',
+    activeMark: 'bg-blue-200/85 text-[#0B1528] underline decoration-blue-900 decoration-2 underline-offset-4',
+    categoryName: 'Financial bait',
   },
   credential_trap: {
-    badge: 'bg-rose-100 text-rose-900 border-rose-300',
-    mark: 'bg-rose-100/90 text-rose-950 border-b-2 border-rose-600 hover:bg-rose-200/80',
-    activeMark: 'bg-rose-200 text-rose-950 border-b-2 border-rose-800 ring-2 ring-rose-400/50',
-    categoryName: 'Credential Trap',
+    dot: 'bg-rose-700',
+    mark: 'bg-rose-100/75 text-[#0B1528] underline decoration-rose-700 decoration-2 underline-offset-4 hover:bg-rose-100',
+    activeMark: 'bg-rose-200/85 text-[#0B1528] underline decoration-rose-900 decoration-2 underline-offset-4',
+    categoryName: 'Credential trap',
   },
   link_deception: {
-    badge: 'bg-indigo-100 text-indigo-900 border-indigo-300',
-    mark: 'bg-indigo-100/90 text-indigo-950 border-b-2 border-indigo-600 hover:bg-indigo-200/80',
-    activeMark: 'bg-indigo-200 text-indigo-950 border-b-2 border-indigo-800 ring-2 ring-indigo-400/50',
-    categoryName: 'Link Trap',
+    dot: 'bg-blue-700',
+    mark: 'bg-blue-100/75 text-[#0B1528] underline decoration-blue-700 decoration-2 underline-offset-4 hover:bg-blue-100',
+    activeMark: 'bg-blue-200/85 text-[#0B1528] underline decoration-blue-900 decoration-2 underline-offset-4',
+    categoryName: 'Deceptive link',
   },
 };
 
@@ -55,7 +55,7 @@ export function AnnotatedMessage({ text, spans }: AnnotatedMessageProps) {
 
   if (spans.length === 0) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-sm leading-relaxed text-slate-700 break-words">
+      <div className="rounded-lg border border-slate-900/10 bg-[#f5f7fa] p-4 text-sm leading-relaxed text-slate-700 break-words">
         {text}
       </div>
     );
@@ -95,8 +95,8 @@ export function AnnotatedMessage({ text, spans }: AnnotatedMessageProps) {
   const activeSpan = selectedIndex !== null ? spans[selectedIndex] : undefined;
 
   return (
-    <div className="space-y-3">
-      <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-[14px] leading-7 text-slate-800 break-words">
+    <div className="space-y-2.5">
+      <div className="rounded-lg border border-slate-900/10 bg-[#f5f7fa] p-4 text-sm leading-7 text-[#0B1528] break-words">
         {segments.map((seg) => {
           if (seg.kind === 'plain') {
             return <span key={seg.key}>{seg.text}</span>;
@@ -109,7 +109,7 @@ export function AnnotatedMessage({ text, spans }: AnnotatedMessageProps) {
               type="button"
               onClick={() => setSelectedIndex(seg.spanIdx)}
               aria-pressed={isSelected}
-              className={`mx-0.5 inline rounded px-1 py-0.5 text-left font-medium transition-colors duration-150 cursor-pointer ${
+              className={`mx-0.5 inline px-1 py-0.5 text-left font-medium transition-colors duration-150 cursor-pointer ${
                 isSelected ? style.activeMark : style.mark
               }`}
             >
@@ -120,36 +120,31 @@ export function AnnotatedMessage({ text, spans }: AnnotatedMessageProps) {
       </div>
 
       {activeSpan && (
-        <div className="flex flex-col gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs shadow-2xs">
+        <div className="rounded-lg border border-slate-900/10 bg-white px-4 py-3 text-xs">
           <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold ${
-                SPAN_STYLES[activeSpan.category].badge
-              }`}
-            >
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#0B1528]">
+              <span className={`h-2 w-2 rounded-full ${SPAN_STYLES[activeSpan.category].dot}`} />
               {SPAN_STYLES[activeSpan.category].categoryName}
             </span>
-            <span className="font-semibold text-[#0B1528]">{activeSpan.label}</span>
+            <span className="text-slate-300">·</span>
+            <span className="text-slate-600">{activeSpan.label}</span>
           </div>
-          <p className="font-mono text-[11px] text-slate-600 break-words">
-            Flagged phrase: &ldquo;{activeSpan.text}&rdquo;
-          </p>
-          <p className="text-[13px] leading-relaxed text-slate-700">
-            <strong className="font-semibold text-[#0B1528]">Why this phrase is dangerous: </strong>
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+            <span className="font-medium text-[#0B1528]">Why this phrase is dangerous: </span>
             {activeSpan.explanation}
           </p>
         </div>
       )}
 
       {spans.length > 1 && (
-        <details className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs">
-          <summary className="cursor-pointer font-semibold text-[#0B1528]">
-            View all {spans.length} flagged phrases &amp; explanations
+        <details className="rounded-lg border border-slate-900/10 bg-white px-4 py-2.5 text-xs">
+          <summary className="cursor-pointer font-medium text-[#0B1528]">
+            View all {spans.length} flagged phrases
           </summary>
-          <ul className="mt-2.5 space-y-2 border-t border-slate-100 pt-2.5">
+          <ul className="mt-2.5 space-y-2 border-t border-slate-900/8 pt-2.5">
             {spans.map((span, idx) => (
               <li key={`${span.start}-${idx}`} className="leading-relaxed text-slate-700">
-                <span className="font-semibold text-[#0B1528]">&ldquo;{span.text}&rdquo;</span>
+                <span className="font-medium text-[#0B1528]">&ldquo;{span.text}&rdquo;</span>
                 {' — '}
                 {span.explanation}
               </li>

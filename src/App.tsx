@@ -157,7 +157,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#0B1528]">
+    <div className="min-h-screen flex flex-col bg-[#f5f7fa] text-[#0B1528]">
       <Navbar onNavigateWorkspace={handleNavigateWorkspace} />
       <main className="flex-1">
         <HeroHeader />

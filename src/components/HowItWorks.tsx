@@ -1,50 +1,48 @@
-import { BrainCircuit, Cpu, Link2, ShieldCheck } from 'lucide-react';
-
-const LIFECYCLE_STAGES = [
+const KILL_CHAIN = [
   {
-    stage: 'Stage 1 — The Hook',
-    badge: 'ScamSathi intercepts here',
-    isTarget: true,
-    title: 'Fear, urgency, or curiosity makes first contact',
+    step: '01',
+    timing: '0–60 seconds',
+    title: 'The Hook',
+    active: true,
     detail:
-      'A sudden SMS about a blocked bank account, a WhatsApp threat from "Cyber Cell", or a deceptive parcel link tries to trigger panic in under 60 seconds.',
+      'A sudden SMS, WhatsApp threat, or link triggers fear, urgency, or curiosity before you think.',
   },
   {
-    stage: 'Stage 2 — The Trap',
-    badge: 'Escalation',
-    isTarget: false,
-    title: 'Isolation keeps you from verifying',
+    step: '02',
+    timing: 'Minutes later',
+    title: 'The Trap',
+    active: false,
     detail:
-      'Once hooked, scammers demand you stay on a live video call, avoid telling family, or install remote-support software like AnyDesk.',
+      'Scammers forbid hanging up, isolate you on video calls, or ask you to install screen-sharing apps.',
   },
   {
-    stage: 'Stage 3 — Extraction',
-    badge: 'Damage',
-    isTarget: false,
-    title: 'Money, OTPs, or accounts are drained',
+    step: '03',
+    timing: 'Final step',
+    title: 'Extraction',
+    active: false,
     detail:
-      'By the time someone enters an OTP or transfers funds to a "safe RBI verification account", recovering money becomes far harder.',
+      'OTPs, bank credentials, or "safe account" transfers leave your account in seconds.',
   },
 ];
 
-const ANALYSIS_LAYERS = [
+const EVALUATION_PILLARS = [
   {
-    icon: BrainCircuit,
-    title: 'Psychological Trigger Detection',
-    description:
-      'Identifies artificial countdowns, government/law-enforcement impersonation scripts, secrecy orders, and windfall hooks directly inside pasted messages or call transcripts.',
+    metric: '10 vectors',
+    title: 'Psychological hook parsing',
+    detail:
+      'Inspects authority impersonation, countdown threats, secrecy orders, unrealistic job or investment lures, and OTP traps in plain English.',
   },
   {
-    icon: Link2,
-    title: 'Link & Domain Forensics',
-    description:
-      'Extracts full or bare URLs to catch high-abuse domain endings (.xyz, .top, .online), URL shorteners, IP links, and lookalike Indian bank or regulator domains.',
+    metric: 'URL anatomy',
+    title: 'Domain & link forensics',
+    detail:
+      'Extracts explicit and bare links to spot high-abuse endings (.xyz, .top, .online), URL shorteners, and impersonated Indian bank or government brands.',
   },
   {
-    icon: Cpu,
-    title: 'Gemini AI Reasoning + Calm Action Routing',
-    description:
-      'Evaluates context via a secure server-side Google Gemini API endpoint—treating pasted text strictly as untrusted data—and translates evidence into plain-English next steps.',
+    metric: 'Zero storage',
+    title: 'Private AI screening + local fallback',
+    detail:
+      'Submitted messages are wrapped strictly as untrusted data for server-side Gemini screening and never stored or exposed in client code.',
   },
 ];
 
@@ -52,91 +50,70 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="border-t border-slate-200 bg-slate-50/70 py-14 sm:py-18"
+      className="border-t border-slate-900/10 bg-white py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <h2 className="text-2xl font-bold tracking-tight text-[#0B1528] sm:text-3xl">
-            How ScamSathi stops scams at the Hook stage
+          <h2 className="text-2xl font-semibold tracking-tight text-[#0B1528] sm:text-[28px]">
+            Why ScamSathi intervenes at the Hook stage
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Most tools react after money leaves your account. ScamSathi breaks the spell during the opening contact — before panic takes over.
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Most security tools react after funds move. Stopping the manipulation during the opening contact keeps you out of panic.
           </p>
         </div>
 
-        {/* 3-Stage Scam Lifecycle */}
-        <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
-          {LIFECYCLE_STAGES.map((item) => (
+        {/* Kill-Chain Ledger */}
+        <div className="mt-8 grid grid-cols-1 divide-y divide-slate-900/10 rounded-xl border border-slate-900/10 bg-[#f5f7fa] md:grid-cols-3 md:divide-x md:divide-y-0">
+          {KILL_CHAIN.map((item) => (
             <div
-              key={item.stage}
-              className={`flex flex-col justify-between rounded-2xl border p-5 transition-colors ${
-                item.isTarget
-                  ? 'border-blue-600 bg-[#0B1528] text-white shadow-sm'
-                  : 'border-slate-200 bg-white text-[#0B1528]'
+              key={item.step}
+              className={`p-5 sm:p-6 ${
+                item.active ? 'bg-[#0B1528] text-white md:rounded-l-xl' : ''
               }`}
             >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span
-                    className={`text-xs font-semibold ${
-                      item.isTarget ? 'text-blue-300' : 'text-slate-500'
-                    }`}
-                  >
-                    {item.stage}
+              <div className="flex items-center justify-between gap-2 font-mono text-xs">
+                <span className={item.active ? 'text-blue-300' : 'text-slate-500'}>
+                  {item.step} · {item.timing}
+                </span>
+                {item.active && (
+                  <span className="rounded bg-blue-700 px-2 py-0.5 font-sans text-xs font-medium text-white">
+                    Intervenes here
                   </span>
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold ${
-                      item.isTarget
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-slate-100 text-slate-600'
-                    }`}
-                  >
-                    {item.isTarget && <ShieldCheck className="h-3 w-3" aria-hidden="true" />}
-                    {item.badge}
-                  </span>
-                </div>
-                <h3
-                  className={`mt-3 text-base font-bold leading-snug ${
-                    item.isTarget ? 'text-white' : 'text-[#0B1528]'
-                  }`}
-                >
-                  {item.title}
-                </h3>
-                <p
-                  className={`mt-2 text-sm leading-relaxed ${
-                    item.isTarget ? 'text-slate-300' : 'text-slate-600'
-                  }`}
-                >
-                  {item.detail}
-                </p>
+                )}
               </div>
+              <h3
+                className={`mt-3 text-base font-semibold ${
+                  item.active ? 'text-white' : 'text-[#0B1528]'
+                }`}
+              >
+                {item.title}
+              </h3>
+              <p
+                className={`mt-1.5 text-sm leading-relaxed ${
+                  item.active ? 'text-slate-300' : 'text-slate-600'
+                }`}
+              >
+                {item.detail}
+              </p>
             </div>
           ))}
         </div>
 
-        {/* 3-Layer Evaluation Breakdown */}
-        <div className="mt-10 rounded-2xl border border-slate-200 bg-white divide-y divide-slate-200">
-          {ANALYSIS_LAYERS.map((layer) => {
-            const Icon = layer.icon;
-            return (
-              <div
-                key={layer.title}
-                className="flex flex-col gap-3 p-5 sm:flex-row sm:items-start sm:gap-5 sm:p-6"
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 border border-blue-100">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <div className="max-w-3xl">
-                  <h3 className="text-base font-bold text-[#0B1528]">
-                    {layer.title}
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                    {layer.description}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+        {/* Hairline Architectural Pillars */}
+        <div className="mt-10 grid grid-cols-1 gap-8 border-t border-slate-900/10 pt-8 md:grid-cols-3">
+          {EVALUATION_PILLARS.map((pillar) => (
+            <div key={pillar.title}>
+              <p className="font-mono text-xs font-medium text-blue-700">
+                {pillar.metric}
+              </p>
+              <h3 className="mt-1.5 text-base font-semibold text-[#0B1528]">
+                {pillar.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                {pillar.detail}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

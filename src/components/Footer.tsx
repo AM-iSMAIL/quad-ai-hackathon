@@ -6,11 +6,11 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 md:flex-row md:items-center">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#13223D] text-blue-400">
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#13223D] text-white">
+              <ShieldCheck className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </span>
             <div>
-              <p className="text-base font-bold text-white">ScamSathi</p>
+              <p className="text-sm font-semibold text-white">ScamSathi</p>
               <p className="text-xs text-slate-400">
                 Spot the manipulation. Stop the scam.
               </p>
@@ -19,13 +19,13 @@ export function Footer() {
 
           <nav className="flex flex-wrap gap-6 text-xs font-medium text-slate-300" aria-label="Footer navigation">
             <a href="#workspace" className="hover:text-white transition-colors">
-              Scam Analyzer
+              Analyzer
             </a>
             <a href="#how-it-works" className="hover:text-white transition-colors">
-              How It Works
+              How it works
             </a>
             <a href="#safety-resources" className="hover:text-white transition-colors">
-              Safety Resources
+              Safety resources
             </a>
             <a href="tel:1930" className="text-blue-300 hover:text-blue-200 tabular-nums transition-colors">
               Helpline 1930
@@ -43,10 +43,10 @@ export function Footer() {
 
         <div className="mt-6 flex flex-col justify-between gap-3 text-xs text-slate-400 sm:flex-row sm:items-center">
           <p className="max-w-2xl leading-relaxed">
-            ScamSathi screens hook-stage manipulation via a private server-side Gemini API pipeline without storing messages or exposing keys. Automated risk ratings identify suspected manipulation cues—always confirm independently and report financial fraud via 1930 or cybercrime.gov.in.
+            ScamSathi screens hook-stage manipulation via a private server-side Gemini pipeline without storing messages or exposing keys. Automated ratings identify suspected manipulation cues; always verify independently and report financial fraud via 1930 or cybercrime.gov.in.
           </p>
-          <p className="shrink-0 text-slate-400">
-            ScamSathi v1.0 · Server-Side Gemini AI
+          <p className="shrink-0 font-mono text-xs text-slate-400">
+            ScamSathi · Server-side Gemini
           </p>
         </div>
       </div>
