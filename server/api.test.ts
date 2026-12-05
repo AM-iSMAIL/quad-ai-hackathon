@@ -1,12 +1,12 @@
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GET as vercelHealthGet } from '../api/health.ts';
-import { POST as vercelAnalyzePost } from '../api/analyze.ts';
-import { POST as vercelAssistantPost } from '../api/assistant.ts';
-import { createApiHandler } from './app.ts';
-import { analyzeWithGemini, normalizeGeminiResponse } from './gemini.ts';
-import { sanitizeUserContent, validateAndSanitizeSubmission } from './sanitize.ts';
+import { GET as vercelHealthGet } from '../api/health.js';
+import { POST as vercelAnalyzePost } from '../api/analyze.js';
+import { POST as vercelAssistantPost } from '../api/assistant.js';
+import { createApiHandler } from './app.js';
+import { analyzeWithGemini, normalizeGeminiResponse } from './gemini.js';
+import { sanitizeUserContent, validateAndSanitizeSubmission } from './sanitize.js';
 
 describe('sanitize & validation', () => {
   it('strips zero-width obfuscation and control chars while keeping message structure', () => {

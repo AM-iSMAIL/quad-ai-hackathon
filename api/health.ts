@@ -1,4 +1,4 @@
-import { DEFAULT_GEMINI_MODEL } from '../server/gemini.ts';
+import { DEFAULT_GEMINI_MODEL } from '../server/gemini.js';
 
 export async function GET(): Promise<Response> {
   const apiKey = (

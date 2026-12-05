@@ -6,9 +6,9 @@ import {
   answerAssistantWithGemini,
   DEFAULT_GEMINI_MODEL,
   type GeminiExecutionError,
-} from './gemini.ts';
-import { sanitizeUserContent, validateAndSanitizeSubmission } from './sanitize.ts';
-import type { ScamAnalysisApiResponse } from './types.ts';
+} from './gemini.js';
+import { sanitizeUserContent, validateAndSanitizeSubmission } from './sanitize.js';
+import type { ScamAnalysisApiResponse } from './types.js';
 
 const MAX_BODY_BYTES = 32 * 1024;
 

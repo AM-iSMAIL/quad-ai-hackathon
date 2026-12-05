@@ -1,11 +1,11 @@
 import {
   answerAssistantWithGemini,
   DEFAULT_GEMINI_MODEL,
-} from '../server/gemini.ts';
+} from '../server/gemini.js';
 import {
   sanitizeUserContent,
   validateAndSanitizeSubmission,
-} from '../server/sanitize.ts';
+} from '../server/sanitize.js';
 
 function jsonResponse(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), {

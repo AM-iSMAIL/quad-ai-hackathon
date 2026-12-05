@@ -7,8 +7,6 @@
     "skipLibCheck": true,
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
     "isolatedModules": true,
     "noEmit": true,
     "strict": true,

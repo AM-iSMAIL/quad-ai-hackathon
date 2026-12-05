@@ -3,7 +3,7 @@ import type {
   ApiRiskLevel,
   ChannelType,
   ScamAnalysisApiResponse,
-} from './types.ts';
+} from './types.js';
 
 export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
 const GEMINI_TIMEOUT_MS = 20_000;

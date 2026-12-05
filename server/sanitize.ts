@@ -1,4 +1,4 @@
-import type { ChannelType, SanitizedSubmission } from './types.ts';
+import type { ChannelType, SanitizedSubmission } from './types.js';
 
 const ALLOWED_CHANNELS = new Set<ChannelType>([
   'sms',

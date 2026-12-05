@@ -24,7 +24,7 @@ function launch(command, args, label) {
   return child;
 }
 
-launch('node', ['server/index.ts'], 'API server (:8787)');
+launch('npx', ['tsx', 'server/index.ts'], 'API server (:8787)');
 launch('npx', ['vite'], 'Vite dev server (:5173)');
 
 function handleSignal() {

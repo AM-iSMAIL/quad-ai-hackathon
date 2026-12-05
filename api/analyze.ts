@@ -1,5 +1,5 @@
-import { analyzeWithGemini, DEFAULT_GEMINI_MODEL } from '../server/gemini.ts';
-import { validateAndSanitizeSubmission } from '../server/sanitize.ts';
+import { analyzeWithGemini, DEFAULT_GEMINI_MODEL } from '../server/gemini.js';
+import { validateAndSanitizeSubmission } from '../server/sanitize.js';
 
 function jsonResponse(
   status: number,
